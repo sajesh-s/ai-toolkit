@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aikit"
+version = "0.1.0"
+description = "Sajesh's reusable toolkit for AI consulting projects: LLM client with retries, validation, prompt templates, prompt evals, batch processing and logging."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Sajesh Sankaranarayanan" }]
+dependencies = [
+    "openai>=1.40",
+    "pydantic>=2",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/sajesh-s/ai-toolkit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

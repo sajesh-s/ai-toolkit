@@ -1,0 +1,29 @@
+{
+  "products": [
+    {
+      "id": "P101",
+      "name": "Valid Desk Lamp",
+      "category": "Home",
+      "price": 29.99,
+      "features": ["LED", "Dimmable"]
+    },
+    {
+      "id": "P102",
+      "name": "Negative Price Mug",
+      "category": "Kitchen",
+      "price": -5.0,
+      "features": ["Ceramic"]
+    },
+    {
+      "id": "P103",
+      "category": "Office",
+      "price": 12.5
+    },
+    {
+      "id": "P104",
+      "name": "Bad Price Type Chair",
+      "category": "Furniture",
+      "price": "cheap"
+    }
+  ]
+}
