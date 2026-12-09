@@ -2,19 +2,19 @@
 
 Building blocks I reuse in every AI consulting and integration project: an LLM client with retries, clear error messages, validation, versioned prompts, prompt evaluation, batch processing that never fails silently, and logging.
 
-Extracted from my Ironhack labs (M2.01 Prompt Engineering, M2.02 Python for Low Code) and kept project-neutral.
+Extracted from my Ironhack labs (M2.01 Prompt Engineering, M2.02 Python for Low Code) and lectures and kept project-neutral.
 Companion to my [AI Consulting Runbook](https://github.com/sajesh-s/ai-consulting-runbook).
 
 ## Install
 
 ```bash
 # in a project (pin a version)
-pip install "aikit @ git+https://github.com/sajesh-s/ai-toolkit@v0.1.0"
+pip install "aikit @ git+https://github.com/sajesh-s/ai-toolkit@v0.2.0"
 
 # working on the toolkit itself
 git clone https://github.com/sajesh-s/ai-toolkit && cd ai-toolkit
 pip install -e ".[dev]"
-pytest                       # 43 tests, no API key or network needed
+pytest                       # 60 tests, no API key or network needed
 ```
 
 Put your key in a `.env` file (never commit it): `OPENAI_API_KEY=sk-...`. Optional: `OPENAI_MODEL`, `OPENAI_BASE_URL` (any OpenAI-compatible endpoint, e.g. a local Ollama server).
@@ -31,6 +31,7 @@ Put your key in a `.env` file (never commit it): `OPENAI_API_KEY=sk-...`. Option
 | `aikit.evals` | `run_repeated()`, `consistency()`, `summarize_checks()`, `compare_versions()`, `format_table()`, `RunLog` (CSV of every output) | Testing prompts properly |
 | `aikit.batch` | `process_batch()` → `BatchResult` | Skip-and-report item errors; stop loudly on key/model errors |
 | `aikit.logging_setup` | `setup_logging()` — clean console + full DEBUG file | Every script |
+| `aikit.costs` | `cost_per_call()`, `monthly_inference_cost()`, `build_cost()`, `scenarios()` (1×/10×/100×), `budget_runway()`, `format_scenarios()` | Quotes, proposals, cost alerts. → [runbook entry](https://github.com/sajesh-s/ai-consulting-runbook/blob/main/02-solution-design/cost-estimation.md) |
 
 ## Quick examples
 
@@ -55,6 +56,15 @@ req, errors = validate(Request, payload)
 if errors:
     return fail(errors, stage="input")        # no API call spent
 return ok({"description": llm.text(...)})
+```
+
+**Estimate cost at 1×, 10× and 100× usage**
+```python
+from aikit.costs import ModelPrice, scenarios, format_scenarios
+
+price = ModelPrice(input_per_1m=3.0, output_per_1m=15.0)   # look up current prices
+print(format_scenarios(scenarios(30_000, prompt_tokens=1_500, completion_tokens=300,
+                                 price=price, monthly_fixed=150)))
 ```
 
 **Compare two prompt versions**

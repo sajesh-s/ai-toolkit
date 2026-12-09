@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aikit"
-version = "0.1.0"
-description = "Sajesh's reusable toolkit for AI consulting projects: LLM client with retries, validation, prompt templates, prompt evals, batch processing and logging."
+version = "0.2.0"
+description = "Sajesh's reusable toolkit for AI consulting projects: LLM client with retries, validation, prompt templates, prompt evals, batch processing, logging and cost estimation."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Sajesh Sankaranarayanan" }]

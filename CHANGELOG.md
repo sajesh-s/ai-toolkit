@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0 — 2026-12-09
+From Ironhack Week 2, Day 3 (project management for AI projects).
+
+- New `costs` module: `ModelPrice`, `cost_per_call`, `monthly_inference_cost` (input and output tokens priced separately), `build_cost` (labour includes working days per month), `scenarios` (1×, 10×, 100× usage with fixed costs), `budget_runway`, `format_scenarios`
+- Example: `examples/cost_estimate.py`
+- 60 tests, no API key or network needed
+
 ## v0.1.0 — 2026-12-08
 First release, extracted from Ironhack labs M2.01 (prompt engineering) and M2.02 (refactoring).
 
